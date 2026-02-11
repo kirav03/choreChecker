@@ -1,0 +1,117 @@
+#include <iostream>
+#include <ctime>
+#include <cstdlib>
+#include "chore.h"
+using namespace std;
+
+int main() {
+  chore c1;
+  c1.setChType("Daily");
+  c1.setChName("Trash");
+  c1.setChDescr("please take out trash from kitchen and bathroom,\nreplace the bags\ncompost must also be taken out and the container must be cleaned\n");
+
+  chore c2;
+  c2.setChType("Daily");
+  c2.setChName("Sweeping");
+  c2.setChDescr("please sweep all communal areas of the house:\nKitchen\nBathroom\nLaundry Room\nLiving Room");
+
+  chore c3;
+  c3.setChType("Daily");
+  c3.setChName("Kitchen");
+  c3.setChDescr("wipe down:\ncounter\nstove\ntables\n\nput away and clean dishes");
+
+  chore c4;
+  c4.setChType("Daily");
+  c4.setChName("Living Room");
+  c4.setChDescr("tidy shoes, clear couch, tidy coffee table");
+
+  chore c5;
+  c5.setChType("Daily");
+  c5.setChName("Litter/Laundry Room");
+  c5.setChDescr("tidy up room, scoop both litter boxes\nif need be, replace litter");
+
+  chore c6;
+  c6.setChType("Daily");
+  c6.setChName("Bathroom");
+  c6.setChDescr("wipe down:\ncounter\nsink\ntoilet seat\n\ntidy up and put away personal products");
+
+  chore c7;
+  c7.setChType("Weekly");
+  c7.setChName("Kitchen (Deep-Clean)");
+  c7.setChDescr("Clean microwave, disinfect trashcan inside & out, clean fridge out of any old food, disnifect fridge shelves, wipe down oil and spice bottles, refill dish soap, clean sink, wash teapot");
+
+  chore c8;
+  c8.setChType("Weekly");
+  c8.setChName("Mop");
+  c8.setChDescr("mop all floors, dump out old mop water and rinse off mop when done");
+
+  chore c9;
+  c9.setChType("Weekly");
+  c9.setChName("Bathroom (Deep-Clean)");
+  c9.setChDescr("clean shower, toilet, mirror, sink, surfaces\nwash bathmat, refill soap");
+
+  //---------------------------------------------
+
+  string userName;
+  int choreId;
+  
+  cout << "Welcome to Chore Program\nPlease enter your name:\n";
+  
+  cin >> userName;
+
+  cout << "Welcome, " << userName << "!\n" << "Enter today's chore id: ";
+
+  cin >> choreId;
+
+  switch (choreId) {
+  case 1:
+    if (userName == "Kristy") {
+      c1.printInfo();
+      c2.printInfo();
+    }
+    else if (userName == "Moon") {
+      c3.printInfo();
+      c4.printInfo();
+    }
+    else if (userName == "Kaulin") {
+      c5.printInfo();
+      c6.printInfo();
+    }
+    break;
+  case 2:
+     if (userName == "Kaulin") {
+      c1.printInfo();
+      c2.printInfo();
+    }
+    else if (userName == "Kristy") {
+      c3.printInfo();
+      c4.printInfo();
+    }
+    else if (userName == "Moon") {
+      c5.printInfo();
+      c6.printInfo();
+    }
+     break;
+  case 3:
+     if (userName == "Moon") {
+      c1.printInfo();
+      c2.printInfo();
+    }
+    else if (userName == "Kaulin") {
+      c3.printInfo();
+      c4.printInfo();
+    }
+    else if (userName == "Kristy") {
+      c5.printInfo();
+      c6.printInfo();
+    }
+     break;
+  default:
+    cout << "Invalid Chore ID!";
+    break;
+  }
+    
+      
+  
+  return 0;
+}
